@@ -1,15 +1,18 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vi Hyr Din Elscooter!</title>
+    <title>VHDES</title>
 </head>
 <body>
-    <form id="myForm">
-        <label for="username">Please enter your username:</label>
+    <h1>Hyr en Elscooter!</h1>
+    <button id="btnLogin">Logga in</button>
+    <form id="myForm" style="display: none;">
+        <label for="username">Användarnamn:</label>
         <input type="text" id="username" name="username">
         <br>
-        <label for="password">Password:</label>
+        <label for="password">lösenord:</label>
         <input type="password" id="password" name="password">
         <br>
         <input type="submit" value="Submit">
@@ -17,28 +20,32 @@
 
     <script>
         let username = null;
-        const form = document.getElementById('myForm');
-
+        const form = documens.getElementById('myForm');
+        const btnLogin = document.getElementById('btnLogin');
+        btnLogin.addEventListener('click', function(event){
+            btnLogin.style.display="none";
+            form.style.display="block";
+        });
         form.addEventListener('submit', function (event){
             event.preventDefault(); 
             
-        
+            
             const text = document.getElementById('username').value;
             const password = document.getElementById('password').value;
             
            
             console.log(text + password);
             
-           
-            if(text == "test" && password == "paswrd"){
+       
+            if(text == "Schnitzel" && password == "adolf"){
                 username = text;
-             
-                window.location.href = `javascript exempel 4,2.html?username=${encodeURIComponent(username)}`;
+                
+                window.location.href = `Home.html?username=${encodeURIComponent(username)}`;
             }
             else{
                 alert("Fel användarnamn eller lösenord!");
             }
         });
-            </script>
+    </script>
 </body>
 </html>
