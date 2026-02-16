@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VHDES</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hyr en Elscooter!</h1>
+    <h1>🛴 Hyr en Elscooter!</h1>
     <button id="btnLogin">Logga in</button>
     <form id="myForm" style="display: none;">
         <label for="username">Användarnamn:</label>
@@ -20,7 +21,7 @@
 
     <script>
         let username = null;
-        const form = documens.getElementById('myForm');
+        const form = document.getElementById('myForm');
         const btnLogin = document.getElementById('btnLogin');
         btnLogin.addEventListener('click', function(event){
             btnLogin.style.display="none";
@@ -47,5 +48,6 @@
             }
         });
     </script>
+    <i><p>Demo Credentials: <strong>Användarnamn: Schnitzel,  Lösenord: adolf</strong></p></i>
 </body>
 </html>
