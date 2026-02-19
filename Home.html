@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VHDeS – Min Profil</title>
+    <title>VHDeS - Min Profil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -12,7 +12,6 @@
 
     <div class="home-container">
 
-        <!-- Sidhuvud med välkomstmeddelande och utloggningsknapp -->
         <header class="home-header">
             <div class="header-brand">⚡ VHDeS<span class="brand-dot">.se</span></div>
             <div class="header-user">
@@ -21,26 +20,18 @@
             </div>
         </header>
 
-        <!-- Scooter-kort som ändrar utseende beroende på hyrstatus -->
+        <!-- Scooter-kortet -->
         <div id="scooterCard" class="scooter-card">
-
             <div class="scooter-icon">🛴</div>
             <p id="scooterStatus" class="scooter-status">Elscooter tillgänglig</p>
-
-            <!-- Hyr-knappen visas när ingen scooter är uthyrd -->
             <button id="btnHyr" class="btn-hyr">Hyr nu</button>
-
-            <!-- Lämna tillbaka-knappen visas när scooter är uthyrd -->
             <button id="btnLamna" class="btn-lamna" style="display: none;">Lämna tillbaka</button>
-
         </div>
 
-        <!-- Historiklista för uthyrningar -->
+        <!-- Historik -->
         <section class="history-section">
             <h2 class="history-title">Uthyrningshistorik</h2>
-            <ul id="historyList" class="history-list">
-                <!-- Historikposter läggs till dynamiskt via JavaScript -->
-            </ul>
+            <ul id="historyList" class="history-list"></ul>
             <p id="emptyHistory" class="empty-history">Inga uthyrningar ännu.</p>
         </section>
 
@@ -48,72 +39,54 @@
 
     <script>
 
-        // ── Hämta användarnamn från URL-parametrar ──────────────────────────
-        const urlParams = new URLSearchParams(window.location.search);
-        const username  = urlParams.get("username");
+        // Hämta användarnamn från URL
+        var urlParams = new URLSearchParams(window.location.search);
+        var username = urlParams.get("username");
 
-        // Om inget användarnamn finns i URL:en, skicka tillbaka till inloggningssidan
+        // Om ingen är inloggad, gå tillbaka till startsidan
         if (!username) {
             window.location.href = "index.html";
         }
 
-        // Visa välkomstmeddelande med användarnamnet
         document.getElementById("welcomeMessage").innerText = "Välkommen, " + username + "!";
 
+        // Nyckelnamn i localStorage
+        var rentKey = username + "_aktiv_hyra";
+        var historyKey = username + "_historik";
 
-        // ── Nyckelnamn i localStorage (unika per användare) ─────────────────
-        const RENT_KEY    = username + "_aktiv_hyra";
-        const HISTORY_KEY = username + "_historik";
+        // Hämta sparad data
+        var aktivHyra = JSON.parse(localStorage.getItem(rentKey)) || null;
+        var historik = JSON.parse(localStorage.getItem(historyKey)) || [];
 
+        // Elementreferenser
+        var scooterCard = document.getElementById("scooterCard");
+        var scooterStatus = document.getElementById("scooterStatus");
+        var btnHyr = document.getElementById("btnHyr");
+        var btnLamna = document.getElementById("btnLamna");
+        var historyList = document.getElementById("historyList");
+        var emptyHistory = document.getElementById("emptyHistory");
 
-        // ── Hämta sparad data från localStorage ─────────────────────────────
-        let aktivHyra = JSON.parse(localStorage.getItem(RENT_KEY)) || null;
-        let historik  = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
-
-
-        // ── Elementreferenser ────────────────────────────────────────────────
-        const scooterCard   = document.getElementById("scooterCard");
-        const scooterStatus = document.getElementById("scooterStatus");
-        const btnHyr        = document.getElementById("btnHyr");
-        const btnLamna      = document.getElementById("btnLamna");
-        const historyList   = document.getElementById("historyList");
-        const emptyHistory  = document.getElementById("emptyHistory");
-        const body          = document.body;
-
-
-        // ── Uppdatera gränssnittet baserat på hyrstatus ──────────────────────
+        // Uppdatera sidan beroende på om scooter är uthyrd eller inte
         function uppdateraUI() {
-
             if (aktivHyra) {
-
-                // Scooter är uthyrd – rött tema
-                scooterStatus.innerText = "🔴 Scooter uthyrd just nu";
-                btnHyr.style.display   = "none";
+                scooterStatus.innerText = "Scooter uthyrd just nu";
+                btnHyr.style.display = "none";
                 btnLamna.style.display = "inline-block";
-
-                body.classList.remove("available");
-                body.classList.add("rented");
+                document.body.classList.remove("available");
+                document.body.classList.add("rented");
                 scooterCard.classList.add("rented");
-
             } else {
-
-                // Scooter är tillgänglig – grönt tema
-                scooterStatus.innerText = "🟢 Elscooter tillgänglig";
-                btnHyr.style.display   = "inline-block";
+                scooterStatus.innerText = "Elscooter tillgänglig";
+                btnHyr.style.display = "inline-block";
                 btnLamna.style.display = "none";
-
-                body.classList.remove("rented");
-                body.classList.add("available");
+                document.body.classList.remove("rented");
+                document.body.classList.add("available");
                 scooterCard.classList.remove("rented");
-
             }
-
         }
 
-
-        // ── Visa historiken på sidan ─────────────────────────────────────────
+        // Visa historiken på sidan
         function visaHistorik() {
-
             historyList.innerHTML = "";
 
             if (historik.length === 0) {
@@ -123,72 +96,53 @@
 
             emptyHistory.style.display = "none";
 
-            // Visa senaste uthyrningen först
-            [...historik].reverse().forEach(function (hyra) {
-
-                const li = document.createElement("li");
+            for (var i = historik.length - 1; i >= 0; i--) {
+                var hyra = historik[i];
+                var li = document.createElement("li");
                 li.className = "history-item";
-
-                li.innerHTML =
-                    "<span class='history-label'>Start:</span> " + hyra.start +
-                    " &nbsp;|&nbsp; " +
-                    "<span class='history-label'>Slut:</span> " + hyra.slut +
-                    " &nbsp;|&nbsp; " +
-                    "<span class='history-label'>Tid:</span> " + hyra.varaktighet;
-
+                li.innerHTML = "<span class='history-label'>Start:</span> " + hyra.start +
+                               " | <span class='history-label'>Slut:</span> " + hyra.slut +
+                               " | <span class='history-label'>Tid:</span> " + hyra.varaktighet;
                 historyList.appendChild(li);
-
-            });
-
+            }
         }
 
-
-        // ── Hyr en elscooter ─────────────────────────────────────────────────
-        btnHyr.addEventListener("click", function () {
-
+        // Hyr en scooter
+        btnHyr.addEventListener("click", function() {
             aktivHyra = {
                 start: new Date().toLocaleString("sv-SE")
             };
-
-            localStorage.setItem(RENT_KEY, JSON.stringify(aktivHyra));
+            localStorage.setItem(rentKey, JSON.stringify(aktivHyra));
             uppdateraUI();
-
         });
 
+        // Lämna tillbaka scootern
+        btnLamna.addEventListener("click", function() {
+            var startTid = new Date(aktivHyra.start);
+            var slutTid = new Date();
 
-        // ── Lämna tillbaka scootern ──────────────────────────────────────────
-        btnLamna.addEventListener("click", function () {
+            var diffMs = slutTid - startTid;
+            var minuter = Math.floor(diffMs / 60000);
+            var sekunder = Math.floor((diffMs % 60000) / 1000);
+            var varaktighet = minuter + " min " + sekunder + " sek";
 
-            const startTid = new Date(aktivHyra.start);
-            const slutTid  = new Date();
-
-            // Beräkna hyrtid i minuter och sekunder
-            const diffMs       = slutTid - startTid;
-            const diffMinuter  = Math.floor(diffMs / 60000);
-            const diffSekunder = Math.floor((diffMs % 60000) / 1000);
-            const varaktighet  = diffMinuter + " min " + diffSekunder + " sek";
-
-            // Spara avslutad hyra i historiken
-            const avslutadHyra = {
-                start:       aktivHyra.start,
-                slut:        slutTid.toLocaleString("sv-SE"),
+            var avslutadHyra = {
+                start: aktivHyra.start,
+                slut: slutTid.toLocaleString("sv-SE"),
                 varaktighet: varaktighet
             };
 
             historik.push(avslutadHyra);
-            localStorage.setItem(HISTORY_KEY, JSON.stringify(historik));
+            localStorage.setItem(historyKey, JSON.stringify(historik));
 
-            // Rensa aktiv hyra
-            localStorage.removeItem(RENT_KEY);
+            localStorage.removeItem(rentKey);
             aktivHyra = null;
 
             uppdateraUI();
             visaHistorik();
-
         });
 
-
-        // ── Initiera sidan ───────────────────────────────────────────────────
+        // Starta sidan
         uppdateraUI();
         visaHistorik();
 
