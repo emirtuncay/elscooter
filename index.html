@@ -1,53 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VHDES</title>
+    <title>VHDeS – Hyr en Elscooter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>🛴 Hyr en Elscooter!</h1>
-    <button id="btnLogin">Logga in</button>
-    <form id="myForm" style="display: none;">
-        <label for="username">Användarnamn:</label>
-        <input type="text" id="username" name="username">
-        <br>
-        <label for="password">lösenord:</label>
-        <input type="password" id="password" name="password">
-        <br>
-        <input type="submit" value="Submit">
-    </form>
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="brand">
+            <span class="icon">⚡</span>
+            <h1>VHDeS<span class="se">.se</span></h1>
+            <p class="tagline">Vi Hyr Dig en elScooter</p>
+        </div>
+
+        <!-- Felmeddelande – dolt som standard, visas vid fel inloggning -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            ❌ Fel användarnamn eller lösenord. Försök igen.
+        </div>
+
+        <form id="loginForm" class="login-form">
+
+            <div class="form-group">
+                <label for="username">Användarnamn</label>
+                <input type="text" id="username" name="username" placeholder="Ditt användarnamn" autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Lösenord</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Logga in →</button>
+
+        </form>
+
+        <p class="demo-credentials">
+            Demo – Användarnamn: <strong>Schnitzel</strong> &nbsp;|&nbsp; Lösenord: <strong>adolf</strong>
+        </p>
+
+    </div>
 
     <script>
-        let username = null;
-        const form = document.getElementById('myForm');
-        const btnLogin = document.getElementById('btnLogin');
-        btnLogin.addEventListener('click', function(event){
-            btnLogin.style.display="none";
-            form.style.display="block";
-        });
-        form.addEventListener('submit', function (event){
-            event.preventDefault(); 
-            
-            
-            const text = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-           
-            console.log(text + password);
-            
-       
-            if(text == "Schnitzel" && password == "adolf"){
-                username = text;
-                
-                window.location.href = `Home.html?username=${encodeURIComponent(username)}`;
+
+        // Hårdkodade testanvändare lösenord ska aldrig lagras i klartext i ett riktigt system
+        const USERS = {
+            "Schnitzel": "adolf"
+        };
+
+        const loginForm     = document.getElementById("loginForm");
+        const errorMessage  = document.getElementById("errorMessage");
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Kontrollera om användarnamn och lösenord stämmer
+            if (USERS[username] && USERS[username] === password) {
+
+                // Dölj eventuellt felmeddelande och gå vidare till profilsidan
+                errorMessage.style.display = "none";
+                window.location.href = "Home.html?username=" + encodeURIComponent(username);
+
+            } else {
+
+                // Visa felmeddelande om inloggningen misslyckas
+                errorMessage.style.display = "block";
+
             }
-            else{
-                alert("Fel användarnamn eller lösenord!");
-            }
+
         });
+
     </script>
-    <i><p>Demo Credentials: <strong>Användarnamn: Schnitzel,  Lösenord: adolf</strong></p></i>
+
 </body>
 </html>

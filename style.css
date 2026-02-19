@@ -1,81 +1,334 @@
 
 
+/* ── CSS-variabler  */
+:root {
+    --gron:        #1db954;
+    --gron-mork:   #158f3e;
+    --rod:         #e63946;
+    --rod-mork:    #b52a35;
+    --bakgrund:    #f5f5f0;
+    --text-dark:   #1a1a2e;
+    --text-grå:    #666;
+    --vit:         #ffffff;
+    --skugga:      0 8px 32px rgba(0,0,0,0.10);
+    --radius:      16px;
+}
+
+/*  Reset & Bas  */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 html, body {
-	height: 100%;
-}
-body {
-	margin: 0;
-	color: #14213d;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 1.25rem;
-	padding: 2rem;
+    height: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text-dark);
 }
 
-
-h1 {
-	margin: 0;
-	font-size: 2.2rem;
-	letter-spacing: 0.5px;
-	color: #0b3b2e;
+/*  Inloggningssida  */
+.login-page {
+    background: var(--bakgrund);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
 }
 
-/* Login knapp */
-#btnLogin {
-	color: rgb(0, 0, 0);
-	border: none;
-	padding: 0.7rem 1.15rem;
-	border-radius: 10px;
-	font-size: 1rem;
-	cursor: pointer;
-background-color: rgb(21, 209, 77);
+.login-container {
+    background: var(--vit);
+    border-radius: var(--radius);
+    box-shadow: var(--skugga);
+    padding: 3rem 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+}
+
+/* Logotyp / varumärke */
+.brand {
+    margin-bottom: 2rem;
+}
+
+.icon {
+    font-size: 2.5rem;
+}
+
+.brand h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 2px;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-top: 0.25rem;
+}
+
+.se {
+    color: var(--gron);
+}
+
+.tagline {
+    color: var(--text-grå);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.error-message {
+    background: #fff0f1;
+    border: 1.5px solid var(--rod);
+    color: var(--rod-mork);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-align: left;
+    animation: shake 0.35s ease;
+}
+
+.login-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-grå);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    background: var(--bakgrund);
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gron);
+    background: #fff;
+}
+
+/* Inloggningsknapp */
+.btn-login {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    margin-top: 1.5rem;
+    background: var(--gron);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-login:hover  { background: var(--gron-mork); }
+.btn-login:active { transform: scale(0.98); }
+
+/* Demo-credentials */
+.demo-credentials {
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--text-grå);
 }
 
 
-#myForm {
-	background: rgba(255,255,255,0.95);
-	padding: 1rem 1.25rem;
-	border-radius: 12px;
-	box-shadow: 0 8px 30px rgba(16,24,40,0.08);
-	min-width: 260px;
-	max-width: 360px;
-	width: 100%;
+/*  Profilsida (Home.html)  */
+
+/* Bakgrundsfärg ändras baserat på hyrstatus */
+.home-page {
+    min-height: 100vh;
+    transition: background-color 0.6s ease;
+    padding: 0 0 4rem;
 }
 
-#myForm label {
-	display: block;
-	margin: 0.45rem 0 0.15rem 0;
-	color: #16324f;
-	font-size: 0.95rem;
+.home-page.available { background-color: #eafaf1; }
+.home-page.rented    { background-color: #fdecea; }
+
+.home-container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
-#myForm input[type="text"],
-#myForm input[type="password"] {
-	width: 100%;
-	padding: 0.5rem 0.6rem;
-	border-radius: 8px;
-	border: 1px solid #d6e6ef;
-	background: #fbfdff;
-	font-size: 1rem;
-	box-sizing: border-box;
+/* Sidhuvud */
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1.5px solid rgba(0,0,0,0.08);
+    margin-bottom: 2.5rem;
 }
 
-#myForm input[type="text"]:focus,
-#myForm input[type="password"]:focus {
-	outline: none;
-	border-color: #7ec8c1;
+.header-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 1.5px;
+    color: var(--text-dark);
 }
 
-#myForm input[type="submit"] {
-	margin-top: 0.9rem;
-	width: 100%;
-	padding: 0.65rem;
-	border-radius: 9px;
-	border: none;
-	color: #102a43;
-	font-weight: 600;
-	cursor: pointer;
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
 }
 
+.btn-logout {
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--text-dark);
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-logout:hover {
+    background: var(--text-dark);
+    color: #fff;
+}
+
+/* Scooter-kort */
+.scooter-card {
+    background: var(--vit);
+    border-radius: var(--radius);
+    box-shadow: var(--skugga);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border: 2.5px solid var(--gron);
+    transition: border-color 0.4s, box-shadow 0.4s;
+    animation: fadeUp 0.5s ease both;
+}
+
+.scooter-card.rented {
+    border-color: var(--rod);
+    box-shadow: 0 8px 32px rgba(230, 57, 70, 0.15);
+}
+
+.scooter-icon {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.scooter-status {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+/* Hyr-knapp */
+.btn-hyr {
+    padding: 0.85rem 2.5rem;
+    background: var(--gron);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-hyr:hover  { background: var(--gron-mork); }
+.btn-hyr:active { transform: scale(0.97); }
+
+/* Lämna tillbaka-knapp */
+.btn-lamna {
+    padding: 0.85rem 2.5rem;
+    background: var(--rod);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-lamna:hover  { background: var(--rod-mork); }
+.btn-lamna:active { transform: scale(0.97); }
+
+
+/*  Historik  */
+.history-section {
+    margin-top: 2.5rem;
+}
+
+.history-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.history-item {
+    background: var(--vit);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--gron);
+}
+
+.history-label {
+    font-weight: 600;
+    color: var(--text-grå);
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+.empty-history {
+    color: var(--text-grå);
+    font-size: 0.92rem;
+    font-style: italic;
+}
+
+
+/* ── Animationer  */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%       { transform: translateX(-6px); }
+    75%       { transform: translateX(6px); }
+}
